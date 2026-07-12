@@ -26,48 +26,48 @@
 
 ```text
 kitabu2/
-│
-├── config/
-│   └── database.php 
-│
-├── includes/
-│   ├── header.php
-│   ├── footer.php
-│   └── functions.php
-│
+├── admin/
+│   ├── admin_actions.php
+│   ├── dashboard.php
+│   ├── gerer_livres.php
+│   └── gerer_utilisateurs.php
 ├── assets/
 │   ├── css/
-│   ├── styles.css
-│   └── responsive.css
-│   ├── js/
+│   │   ├── responsive.css
+│   │   └── styles.css
+│   └── js/
 │   │   └── script.js
-│   └── images/
-│
 ├── auth/
+│   ├── auth_action.php
 │   ├── login.php
-│   ├── register.php
 │   ├── logout.php
-│   └── auth_action.php
-│
-├── public/
-│   ├── index.php
-│   ├── catalogue.php
-│   ├── points.php 
-│   └── details_livre.php 
-│
+│   └── register.php
+├── config/
+│   └── database.php
 ├── etudiant/
 │   ├── dashboard.php
 │   └── profil.php
-│
 ├── gestionnaire/
 │   ├── dashboard.php
 │   └── gestion_action.php
-│
-└── admin/ 
-    ├── dashboard.php
-    ├── gerer_livres.php
-    ├── gerer_utilisateurs.php
-    └── admin_action.php
+├── includes/
+│   ├── footer.php
+│   ├── functions.php
+│   └── header.php
+├── public/
+│   ├── catalogue.php
+│   ├── details_livre.php
+│   ├── index.php
+│   ├── points.php
+│   └── reservation.php
+└── src/  
+    ├── Repositories/
+    │   ├── LivreRepository.php
+    │   ├── PointRepository.php
+    │   ├── ReservationRepository.php
+    │   └── UserRepository.php
+    └── Services/            
+        └── AuthService.php
 
 ```
 ## 📝 À propos de KITABU
