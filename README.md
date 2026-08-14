@@ -34,6 +34,7 @@ kitabu2/
 ├── assets/
 │   ├── css/
 │   │   ├── responsive.css
+│   │   ├── dashboard.css
 │   │   └── styles.css
 │   └── js/
 │   │   └── script.js
@@ -54,20 +55,12 @@ kitabu2/
 │   ├── footer.php
 │   ├── functions.php
 │   └── header.php
-├── public/
-│   ├── catalogue.php
-│   ├── details_livre.php
-│   ├── index.php
-│   ├── points.php
-│   └── reservation.php
-└── src/  
-    ├── Repositories/
-    │   ├── LivreRepository.php
-    │   ├── PointRepository.php
-    │   ├── ReservationRepository.php
-    │   └── UserRepository.php
-    └── Services/            
-        └── AuthService.php
+└── public/
+    ├── catalogue.php
+    ├── details_livre.php
+    ├── index.php
+    ├── points.php
+    └── reservation.php 
 
 ```
 ## 📝 À propos de KITABU
