@@ -1,0 +1,119 @@
+-- ══════════════════════════════════════════════
+--  KITABU v.2 — Base de données complète
+-- ══════════════════════════════════════════════
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- TABLE 1 : utilisateurs
+CREATE TABLE utilisateurs (
+    id_utilisateur   INT AUTO_INCREMENT PRIMARY KEY,
+    nom              VARCHAR(100)  NOT NULL,
+    email            VARCHAR(150)  NOT NULL UNIQUE,
+    mot_de_passe     VARCHAR(255)  NOT NULL,
+    telephone        VARCHAR(20)   DEFAULT NULL,
+    role             ENUM('admin','gestionnaire','etudiant') NOT NULL DEFAULT 'etudiant',
+    actif            TINYINT(1)    NOT NULL DEFAULT 1,
+    date_inscription DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- TABLE 2 : livres
+CREATE TABLE livres (
+    id_livre    INT AUTO_INCREMENT PRIMARY KEY,
+    titre       VARCHAR(200) NOT NULL,
+    auteur      VARCHAR(150) NOT NULL,
+    editeur     VARCHAR(100) DEFAULT NULL,
+    image       VARCHAR(255) DEFAULT NULL,
+    stock       INT          NOT NULL DEFAULT 1,
+    disponible  TINYINT(1)   NOT NULL DEFAULT 1,
+    date_ajout  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- TABLE 3 : points_retrait
+CREATE TABLE points_retrait (
+    id_point  INT AUTO_INCREMENT PRIMARY KEY,
+    nom       VARCHAR(150) NOT NULL,
+    adresse   VARCHAR(255) DEFAULT NULL,
+    horaires  VARCHAR(255) DEFAULT NULL,
+    telephone VARCHAR(20)  DEFAULT NULL,
+    actif     TINYINT(1)   NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- TABLE 4 : reservations
+CREATE TABLE reservations (
+    id_reservation   INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilisateur   INT  NOT NULL,
+    id_livre         INT  NOT NULL,
+    id_point         INT  NOT NULL,
+    date_reservation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_retrait     DATE     NOT NULL,
+    statut           ENUM('en_attente','confirmee','annulee','retiree') NOT NULL DEFAULT 'en_attente',
+    FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
+    FOREIGN KEY (id_livre)       REFERENCES livres(id_livre)             ON DELETE CASCADE,
+    FOREIGN KEY (id_point)       REFERENCES points_retrait(id_point)     ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- TABLE 5 : locations
+CREATE TABLE locations (
+    id_location            INT AUTO_INCREMENT PRIMARY KEY,
+    id_reservation         INT  NOT NULL UNIQUE,
+    id_gestionnaire        INT  NOT NULL,
+    date_remise            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_retour_prevue     DATE     DEFAULT NULL,
+    date_retour_effective  DATE     DEFAULT NULL,
+    statut_retour          ENUM('en_cours','rendu','retard') NOT NULL DEFAULT 'en_cours',
+    FOREIGN KEY (id_reservation)  REFERENCES reservations(id_reservation) ON DELETE CASCADE,
+    FOREIGN KEY (id_gestionnaire) REFERENCES utilisateurs(id_utilisateur)  ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- ══════════════════════════════════════════════
+--  DONNÉES INITIALES
+-- ══════════════════════════════════════════════
+
+INSERT INTO utilisateurs (nom, email, mot_de_passe, telephone, role) VALUES
+(
+    'Firnel Nzuli',
+    'admin@kitabu.cd',
+    '$2y$10$QnvvBuF2ktEGJyi5CZeujuY3fkc2n0wd00/SShvcqIIpszd8oZWOO',
+    '+243 800 000 000',
+    'admin'
+),
+(
+    'Trust Mukari',
+    'gestionnaire@kitabu.cd',
+    '$2y$10$QnvvBuF2ktEGJyi5CZeujuY3fkc2n0wd00/SShvcqIIpszd8oZWOO',
+    '+243 898 912 034',
+    'gestionnaire'
+),
+(
+    'Michael Akalefa',
+    'mkyakalefa05@gmail.com',
+    '$2y$10$QnvvBuF2ktEGJyi5CZeujuY3fkc2n0wd00/SShvcqIIpszd8oZWOO',
+    '+243 830 665 524',
+    'etudiant'
+);
+
+-- Points de retrait
+INSERT INTO points_retrait (nom, adresse, horaires, telephone) VALUES
+(
+    'Bureau comité étudiants',
+    'Bâtiment École du Leadership, Bureau 03 — Campus UPC',
+    'Lun-Ven : 9h00-16h00 | Sam : sur rendez-vous',
+    '+243 830 665 524'
+);
+
+-- Livres
+INSERT INTO livres (titre, auteur, editeur, image, stock) VALUES
+('Mathématiques pour l\'ingénieur', 'Yannick Privat', 'Dunod', 'assets/images/Math-ingé.webp', 10),
+('Physique quantique', 'Guy-Louis Gavet', 'Eyrolles', 'assets/images/Phy-quant.webp', 10),
+('Introduction à l\'algorithmique', 'Thomas Cormen', 'Dunod', 'assets/images/Intro-algo.webp', 10),
+('Biologie cellulaire (QCM)', 'Mounaim Ghorbal', 'Ellipses', 'assets/images/Bio-cel.webp', 10),
+('Chimie organique', 'Pierre Laurent', 'Dunod', 'assets/images/Chi-org.webp', 10),
+('Économie du développement', 'Jacques Brasseul', 'Armand Colin', 'assets/images/Eco-dév.webp', 10),
+('Statistiques et probabilités', 'Jean-Pierre Lecoute', 'Dunod', 'assets/images/Stat-pro.webp', 10),
+('Histoire de l\'Afrique', 'Joseph Mbemba', 'Médiaspaul', 'assets/images/Hist-afr.webp', 10),
+('S\'initier à Arduino', 'Frédéric Sillon', 'Dunod', 'assets/images/Arduino.webp', 10),
+('Droit constitutionnel', 'Félix Vunduawe te Pemako', 'Academia', 'assets/images/DCC.webp', 10),
+('Évolution Politique', 'Paul Nsapu', 'Academia', 'assets/images/Evp.webp', 10),
+('Gestion de projet (Guide)', 'Robert Buttrick', 'Pearson', 'assets/images/Gest-pro.webp', 10);
